@@ -578,13 +578,13 @@
               id="spin-wheel-btn"
               type="button"
               onclick="spinDiscountWheel()"
-              class="px-5 py-3.5 rounded-xl bg-gradient-to-r from-amber-400 via-orange-400 to-amber-300 hover:brightness-110 disabled:opacity-50 disabled:cursor-not-allowed text-slate-950 font-black text-sm tracking-wide shadow-lg shadow-amber-950/60 transition cursor-pointer flex items-center gap-2"
+              class="px-5 py-3.5 rounded-xl bg-gradient-to-r from-amber-400 via-orange-400 to-amber-300 hover:brightness-110 disabled:opacity-85 disabled:cursor-not-allowed text-slate-950 font-black text-sm tracking-wide shadow-lg shadow-amber-950/60 transition cursor-pointer flex items-center gap-2"
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
                 <path d="M21 12a9 9 0 1 1-3-6.7L21 8" stroke-linecap="round" stroke-linejoin="round"/>
                 <path d="M21 3v5h-5" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
-              <span id="spin-btn-text">Рулетканы айналдыру (1 тегін)</span>
+              <span id="spin-btn-text">Рулетканы айналдыру (1)</span>
             </button>
 
             <button
@@ -603,7 +603,7 @@
             </button>
           </div>
 
-          <p id="game-spins-status" class="text-xs font-semibold text-slate-400">
+          <p id="game-spins-status" class="text-xs sm:text-sm font-bold text-amber-300">
             Қалған мүмкіндік: 1 • Тек Stud-Home клиенттеріне
           </p>
         </div>
@@ -776,18 +776,26 @@
       </form>
     </section>
 
-    <!-- Footer with Instagram & WhatsApp -->
+    <!-- Footer with Instagram & WhatsApp Emblems -->
     <footer class="glass-panel rounded-2xl px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-300">
-      <div class="flex items-center gap-2 font-semibold">
+      <div class="flex items-center gap-3 flex-wrap justify-center sm:justify-start font-semibold">
         <span>PS5 АРЕНДА • ШЫМКЕНТ</span>
         <span class="text-slate-600">•</span>
-        <a href="https://instagram.com/playstasion17" target="_blank" rel="noopener noreferrer" class="text-amber-300 hover:text-amber-200 font-bold">
-          Instagram: @playstasion17
+        <a href="https://instagram.com/playstasion17" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-pink-500/15 hover:bg-pink-500/25 border border-pink-400/35 text-pink-200 hover:text-white font-bold transition">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="5"/>
+            <circle cx="12" cy="12" r="4.2"/>
+            <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/>
+          </svg>
+          <span>Instagram: @playstasion17</span>
         </a>
       </div>
 
-      <a href="https://wa.me/77066200772" target="_blank" rel="noopener noreferrer" class="text-emerald-300 hover:text-emerald-200 font-bold">
-        WhatsApp: +7 706 620 0772
+      <a href="https://wa.me/77066200772" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 text-emerald-300 hover:text-emerald-200 font-bold transition">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.02c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.15-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.29.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.71-.17 1.39z"/>
+        </svg>
+        <span>WhatsApp: +7 706 620 0772</span>
       </a>
     </footer>
   </div>
@@ -795,7 +803,7 @@
   <!-- Floating GTA VI / Vice City Synthwave Music Player Widget -->
   <div id="gta-music-widget" class="fixed bottom-4 right-4 z-50 max-w-[calc(100vw-2rem)] sm:max-w-xs glass-panel-strong rounded-2xl px-3.5 py-2.5 border border-amber-400/35 shadow-2xl flex items-center gap-3">
     <!-- Custom MP3 Audio Element: place your own music.mp3 next to index.html -->
-    <audio id="custom-mp3-audio" src="gta6.m4a" data-track-name="GTAVI: Flower In A Hurricane" loop preload="metadata"></audio>
+    <audio id="custom-mp3-audio" src="gta6.m4a" data-track-name="gta6.m4a" loop preload="metadata"></audio>
 
     <button
       id="music-toggle-btn"
@@ -918,10 +926,11 @@
           wonUseBtn: 'Қолдану ↓',
           spinBtnReady: 'Рулетканы айналдыру',
           spinBtnSpinning: 'Айналуда...',
-          spinBtnUsed: 'Мүмкіндік қолданылды',
+          spinBtnCooldownPrefix: '24 сағат таймері:',
           shareBtnText: 'Досыңмен бөліс — тағы 1 мүмкіндік',
           shareCopiedMsg: 'Сілтеме көшірілді! Тағы 1 айналдыру мүмкіндігі берілді!',
           spinsRemainingPrefix: 'Қалған мүмкіндік:',
+          cooldownStatusPrefix: 'Келесі айналдыруға дейін (24ч):',
           spinsSuffix: '• Тек Stud-Home клиенттеріне',
           calcPromoTag: 'ПРОМОКОД:',
           calcPromoRemove: 'Алып тастау',
@@ -981,10 +990,11 @@
           wonUseBtn: 'К расчёту ↓',
           spinBtnReady: 'Крутить рулетку',
           spinBtnSpinning: 'Крутится...',
-          spinBtnUsed: 'Попытка использована',
+          spinBtnCooldownPrefix: 'Таймер 24ч:',
           shareBtnText: 'Поделись с другом — ещё 1 попытка',
           shareCopiedMsg: 'Ссылка скопирована! Открыта 1 дополнительная попытка!',
           spinsRemainingPrefix: 'Осталось попыток:',
+          cooldownStatusPrefix: 'До нового вращения (24ч):',
           spinsSuffix: '• Только для клиентов Stud-Home',
           calcPromoTag: 'ПРОМОКОД:',
           calcPromoRemove: 'Убрать',
@@ -997,8 +1007,9 @@
       let activeLang = 'kk';
       let activePackageKey = '24h';
 
-      // GTA VI Neon Roulette Prizes & LocalStorage Persistence
+      // GTA VI Neon Roulette Prizes & 24h Cooldown Persistence
       const STORAGE_KEY = 'ps5_studhome_gta6_discount_v1';
+      const COOLDOWN_MS = 24 * 60 * 60 * 1000;
       const ROULETTE_PRIZES = [
         {
           id: 'stud500',
@@ -1095,12 +1106,38 @@
 
       let wheelState = {
         spinsLeft: 1,
+        nextSpinAt: 0,
         sharedBonusClaimed: false,
         wonPrizeId: null,
         promoApplied: true,
         currentRotation: 0
       };
       let isWheelSpinning = false;
+
+      function syncCooldownIfExpired() {
+        const now = Date.now();
+        if (wheelState.spinsLeft <= 0 && wheelState.nextSpinAt > 0 && now >= wheelState.nextSpinAt) {
+          wheelState.spinsLeft = 1;
+          wheelState.nextSpinAt = 0;
+          wheelState.sharedBonusClaimed = false;
+          saveWheelState();
+        }
+      }
+
+      function getRemainingCooldownMs() {
+        syncCooldownIfExpired();
+        if (wheelState.spinsLeft > 0 || !wheelState.nextSpinAt) return 0;
+        return Math.max(0, wheelState.nextSpinAt - Date.now());
+      }
+
+      function formatCountdown(ms) {
+        const totalSec = Math.max(0, Math.ceil(ms / 1000));
+        const hours = Math.floor(totalSec / 3600);
+        const mins = Math.floor((totalSec % 3600) / 60);
+        const secs = totalSec % 60;
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${pad(hours)}:${pad(mins)}:${pad(secs)}`;
+      }
 
       function loadWheelState() {
         try {
@@ -1110,6 +1147,7 @@
             if (parsed && typeof parsed === 'object') {
               wheelState = {
                 spinsLeft: typeof parsed.spinsLeft === 'number' ? parsed.spinsLeft : 1,
+                nextSpinAt: typeof parsed.nextSpinAt === 'number' ? parsed.nextSpinAt : 0,
                 sharedBonusClaimed: Boolean(parsed.sharedBonusClaimed),
                 wonPrizeId: parsed.wonPrizeId || null,
                 promoApplied: parsed.promoApplied !== false,
@@ -1120,6 +1158,7 @@
         } catch (e) {
           // Ignore storage errors in restricted environments
         }
+        syncCooldownIfExpired();
       }
 
       function saveWheelState() {
@@ -1342,10 +1381,14 @@
       }
 
       window.spinDiscountWheel = function () {
+        syncCooldownIfExpired();
         if (isWheelSpinning || wheelState.spinsLeft <= 0) return;
 
         isWheelSpinning = true;
         wheelState.spinsLeft = Math.max(0, wheelState.spinsLeft - 1);
+        if (wheelState.spinsLeft === 0) {
+          wheelState.nextSpinAt = Date.now() + COOLDOWN_MS;
+        }
         updateDiscountGameUI();
 
         const count = ROULETTE_PRIZES.length;
@@ -1432,6 +1475,7 @@
       };
 
       function updateDiscountGameUI() {
+        syncCooldownIfExpired();
         const t = I18N[activeLang];
         const spinBtn = document.getElementById('spin-wheel-btn');
         const spinBtnText = document.getElementById('spin-btn-text');
@@ -1439,6 +1483,8 @@
         const shareBtnText = document.getElementById('share-btn-text');
         const statusEl = document.getElementById('game-spins-status');
         const wonBox = document.getElementById('won-prize-box');
+        const remainingMs = getRemainingCooldownMs();
+        const formattedTimer = formatCountdown(remainingMs);
 
         if (shareBtnText) shareBtnText.textContent = t.shareBtnText;
 
@@ -1450,7 +1496,7 @@
           spinBtnText.textContent = `${t.spinBtnReady} (${wheelState.spinsLeft})`;
         } else {
           spinBtn.disabled = true;
-          spinBtnText.textContent = t.spinBtnUsed;
+          spinBtnText.textContent = `${t.spinBtnCooldownPrefix} ${formattedTimer}`;
         }
 
         if (wheelState.spinsLeft === 0 && !wheelState.sharedBonusClaimed && !isWheelSpinning) {
@@ -1460,7 +1506,9 @@
         }
 
         let statusText = `${t.spinsRemainingPrefix} ${wheelState.spinsLeft} ${t.spinsSuffix}`;
-        if (wheelState.sharedBonusClaimed && wheelState.spinsLeft > 0) {
+        if (wheelState.spinsLeft === 0 && remainingMs > 0) {
+          statusText = `${t.cooldownStatusPrefix} ${formattedTimer} ${t.spinsSuffix}`;
+        } else if (wheelState.sharedBonusClaimed && wheelState.spinsLeft > 0) {
           statusText = t.shareCopiedMsg;
         }
         statusEl.textContent = statusText;
@@ -1477,6 +1525,12 @@
           wonBox.classList.add('hidden');
         }
       }
+
+      window.setInterval(function () {
+        if (!isWheelSpinning && (wheelState.spinsLeft === 0 || wheelState.nextSpinAt > 0)) {
+          updateDiscountGameUI();
+        }
+      }, 1000);
 
       // Web Audio API GTA VI Trailer ("Love Is A Long Road" / Vice City Synth-Rock) Engine + Custom MP3 <audio> Support
       const customMp3El = document.getElementById('custom-mp3-audio');
