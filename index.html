@@ -1,0 +1,2054 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PS5 АРЕНДА • @playstasion17 • ШЫМКЕНТ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Editorial dark-glass & twilight architectural styling */
+    :root {
+      --bg-base: #0b0f17;
+      --surface-glass: rgba(17, 24, 39, 0.72);
+      --surface-glass-strong: rgba(15, 22, 36, 0.88);
+      --border-subtle: rgba(255, 255, 255, 0.12);
+      --accent-amber: #f59e0b;
+      --accent-amber-soft: rgba(245, 158, 11, 0.16);
+      --accent-cyan: #22d3ee;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Full-viewport architectural Stud-Home background layer */
+    .studhome-bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .studhome-bg-layer svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.04);
+      filter: saturate(0.92) contrast(1.04);
+    }
+
+    .studhome-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(11, 15, 23, 0.78) 0%, rgba(11, 15, 23, 0.64) 45%, rgba(9, 13, 22, 0.92) 100%),
+        radial-gradient(circle at 76% 24%, rgba(245, 158, 11, 0.14), transparent 48%),
+        radial-gradient(circle at 18% 78%, rgba(34, 211, 238, 0.10), transparent 52%);
+    }
+
+    .content-layer {
+      position: relative;
+      z-index: 2;
+    }
+
+    .glass-panel {
+      background: var(--surface-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .glass-panel-strong {
+      background: var(--surface-glass-strong);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+    }
+
+    .tariff-option {
+      transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .tariff-option:hover {
+      transform: translateY(-2px);
+      border-color: rgba(245, 158, 11, 0.55);
+    }
+
+    .tariff-option.is-selected {
+      background: linear-gradient(145deg, rgba(245, 158, 11, 0.18), rgba(15, 23, 42, 0.9));
+      border-color: var(--accent-amber);
+      box-shadow: 0 12px 30px rgba(245, 158, 11, 0.16);
+    }
+
+    .editorial-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+    }
+
+    /* GTA VI / Vice City Synthwave Audio Visualizer Bars */
+    .eq-bar {
+      width: 3px;
+      height: 6px;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #fbbf24 0%, #f43f5e 100%);
+      transition: height 0.18s ease;
+    }
+
+    .is-playing .eq-bar {
+      animation: eqPulse 0.75s ease-in-out infinite alternate;
+    }
+
+    .is-playing .eq-bar:nth-child(2) {
+      animation-delay: 0.18s;
+    }
+
+    .is-playing .eq-bar:nth-child(3) {
+      animation-delay: 0.34s;
+    }
+
+    .is-playing .eq-bar:nth-child(4) {
+      animation-delay: 0.12s;
+    }
+
+    @keyframes eqPulse {
+      0% { height: 4px; }
+      50% { height: 15px; }
+      100% { height: 7px; }
+    }
+
+    input[type="range"].synth-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(255, 255, 255, 0.16);
+      height: 4px;
+      border-radius: 9999px;
+      outline: none;
+    }
+
+    input[type="range"].synth-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #fbbf24;
+      cursor: pointer;
+      border: 2px solid #0f172a;
+    }
+
+    /* GTA VI Neon Discount Roulette & Particles */
+    .roulette-ring {
+      box-shadow:
+        0 0 0 4px rgba(15, 23, 42, 0.95),
+        0 0 0 7px rgba(245, 158, 11, 0.55),
+        0 0 42px rgba(245, 158, 11, 0.25),
+        0 0 72px rgba(34, 211, 238, 0.16);
+    }
+
+    .wheel-canvas-transition {
+      transition: transform 4.6s cubic-bezier(0.14, 0.86, 0.22, 1);
+    }
+
+    @keyframes pointerBounce {
+      0%, 100% { transform: translateX(-50%) translateY(0) scale(1); }
+      50% { transform: translateX(-50%) translateY(4px) scale(1.08); }
+    }
+
+    .pointer-tick {
+      animation: pointerBounce 0.16s ease-out;
+    }
+
+    @keyframes sparkFly {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(0.35) rotate(var(--rot));
+      }
+    }
+
+    .spark-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 70;
+      border-radius: 3px;
+      animation: sparkFly 1.15s cubic-bezier(0.16, 0.88, 0.32, 1) forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-400 selection:text-slate-950">
+
+  <!-- Architectural Stud-Home Background Illustration -->
+  <div class="studhome-bg-layer" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="bgSky" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#0b1221" />
+          <stop offset="50%" stop-color="#16243d" />
+          <stop offset="82%" stop-color="#3b263d" />
+          <stop offset="100%" stop-color="#7c3a24" />
+        </linearGradient>
+        <linearGradient id="towerFacade" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#1c273b" />
+          <stop offset="55%" stop-color="#2c3d59" />
+          <stop offset="100%" stop-color="#3e5375" />
+        </linearGradient>
+        <linearGradient id="towerWarmStrip" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#d97706" stop-opacity="0.78" />
+          <stop offset="100%" stop-color="#92400e" stop-opacity="0.52" />
+        </linearGradient>
+      </defs>
+
+      <!-- Sky & Twilight Horizon -->
+      <rect width="1440" height="900" fill="url(#bgSky)" />
+      <circle cx="1060" cy="240" r="290" fill="#f59e0b" opacity="0.14" />
+      <circle cx="320" cy="640" r="240" fill="#22d3ee" opacity="0.08" />
+
+      <!-- Distant City Silhouette -->
+      <g fill="#0d1526" opacity="0.72">
+        <rect x="70" y="540" width="95" height="220" rx="4" />
+        <rect x="180" y="585" width="120" height="175" rx="4" />
+        <rect x="590" y="570" width="110" height="190" rx="4" />
+        <rect x="1250" y="520" width="125" height="240" rx="4" />
+      </g>
+
+      <!-- Main Stud-Home Residential Tower (Right / Center-Right) -->
+      <g transform="translate(830, 95)">
+        <!-- Tower shadow -->
+        <rect x="14" y="18" width="440" height="630" rx="14" fill="#050811" opacity="0.45" />
+        <!-- Main body -->
+        <rect x="0" y="0" width="440" height="630" rx="12" fill="url(#towerFacade)" stroke="#94a3b8" stroke-opacity="0.28" stroke-width="1.5" />
+        <!-- Architectural vertical terracotta/amber accent columns -->
+        <rect x="112" y="14" width="28" height="602" rx="4" fill="url(#towerWarmStrip)" />
+        <rect x="300" y="14" width="28" height="602" rx="4" fill="url(#towerWarmStrip)" />
+        <!-- Roof crown -->
+        <rect x="36" y="-14" width="368" height="16" rx="4" fill="#111827" stroke="#f59e0b" stroke-opacity="0.45" />
+
+        <!-- Windows Grid (9 floors x 5 columns) -->
+        <g>
+          <!-- Row 1 -->
+          <rect x="34" y="34" width="56" height="42" rx="4" fill="#fde68a" opacity="0.72" />
+          <rect x="156" y="34" width="56" height="42" rx="4" fill="#bae6fd" opacity="0.38" />
+          <rect x="228" y="34" width="56" height="42" rx="4" fill="#fde68a" opacity="0.82" />
+          <rect x="344" y="34" width="62" height="42" rx="4" fill="#fde68a" opacity="0.65" />
+
+          <!-- Row 2 -->
+          <rect x="34" y="96" width="56" height="42" rx="4" fill="#bae6fd" opacity="0.34" />
+          <rect x="156" y="96" width="56" height="42" rx="4" fill="#fde68a" opacity="0.78" />
+          <rect x="228" y="96" width="56" height="42" rx="4" fill="#bae6fd" opacity="0.42" />
+          <rect x="344" y="96" width="62" height="42" rx="4" fill="#fde68a" opacity="0.85" />
+
+          <!-- Row 3 -->
+          <rect x="34" y="158" width="56" height="42" rx="4" fill="#fde68a" opacity="0.68" />
+          <rect x="156" y="158" width="56" height="42" rx="4" fill="#fde68a" opacity="0.52" />
+          <rect x="228" y="158" width="56" height="42" rx="4" fill="#fde68a" opacity="0.86" />
+          <rect x="344" y="158" width="62" height="42" rx="4" fill="#bae6fd" opacity="0.36" />
+
+          <!-- Row 4 -->
+          <rect x="34" y="220" width="56" height="42" rx="4" fill="#bae6fd" opacity="0.36" />
+          <rect x="156" y="220" width="56" height="42" rx="4" fill="#fde68a" opacity="0.84" />
+          <rect x="228" y="220" width="56" height="42" rx="4" fill="#fde68a" opacity="0.64" />
+          <rect x="344" y="220" width="62" height="42" rx="4" fill="#fde68a" opacity="0.78" />
+
+          <!-- Row 5 -->
+          <rect x="34" y="282" width="56" height="42" rx="4" fill="#fde68a" opacity="0.74" />
+          <rect x="156" y="282" width="56" height="42" rx="4" fill="#bae6fd" opacity="0.32" />
+          <rect x="228" y="282" width="56" height="42" rx="4" fill="#fde68a" opacity="0.88" />
+          <rect x="344" y="282" width="62" height="42" rx="4" fill="#fde68a" opacity="0.58" />
+
+          <!-- Row 6 -->
+          <rect x="34" y="344" width="56" height="42" rx="4" fill="#bae6fd" opacity="0.4" />
+          <rect x="156" y="344" width="56" height="42" rx="4" fill="#fde68a" opacity="0.76" />
+          <rect x="228" y="344" width="56" height="42" rx="4" fill="#bae6fd" opacity="0.35" />
+          <rect x="344" y="344" width="62" height="42" rx="4" fill="#fde68a" opacity="0.82" />
+
+          <!-- Row 7 -->
+          <rect x="34" y="406" width="56" height="42" rx="4" fill="#fde68a" opacity="0.82" />
+          <rect x="156" y="406" width="56" height="42" rx="4" fill="#fde68a" opacity="0.62" />
+          <rect x="228" y="406" width="56" height="42" rx="4" fill="#fde68a" opacity="0.74" />
+          <rect x="344" y="406" width="62" height="42" rx="4" fill="#bae6fd" opacity="0.38" />
+
+          <!-- Row 8 -->
+          <rect x="34" y="468" width="56" height="42" rx="4" fill="#bae6fd" opacity="0.32" />
+          <rect x="156" y="468" width="56" height="42" rx="4" fill="#fde68a" opacity="0.85" />
+          <rect x="228" y="468" width="56" height="42" rx="4" fill="#fde68a" opacity="0.7" />
+          <rect x="344" y="468" width="62" height="42" rx="4" fill="#fde68a" opacity="0.8" />
+        </g>
+
+        <!-- Stud-Home Architectural Plaque -->
+        <rect x="115" y="538" width="210" height="46" rx="10" fill="#0b1120" stroke="#f59e0b" stroke-opacity="0.75" stroke-width="1.5" />
+        <text x="220" y="567" text-anchor="middle" fill="#fbbf24" font-size="18" font-weight="800" letter-spacing="4">STUD-HOME</text>
+      </g>
+
+      <!-- Boulevard & Courtyard Ground Plane -->
+      <rect x="0" y="725" width="1440" height="175" fill="#070b14" />
+      <line x1="0" y1="725" x2="1440" y2="725" stroke="#f59e0b" stroke-opacity="0.22" stroke-width="1.5" />
+      <line x1="0" y1="785" x2="1440" y2="785" stroke="#94a3b8" stroke-opacity="0.14" stroke-width="2" stroke-dasharray="28 22" />
+    </svg>
+  </div>
+
+  <!-- Dark Vignette Overlay for High Legibility -->
+  <div class="studhome-vignette" aria-hidden="true"></div>
+
+  <!-- Main Content -->
+  <div class="content-layer max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8">
+
+    <!-- Header with Language Toggle (ҚАЗ default / РУС) -->
+    <header class="glass-panel rounded-2xl px-4 py-3.5 sm:px-6 sm:py-4 flex flex-wrap items-center justify-between gap-3 mb-6 sm:mb-8">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-400/20 via-slate-800 to-cyan-400/20 border border-amber-400/40 flex items-center justify-center shrink-0">
+          <!-- Minimal PS5 / Controller Glyph -->
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M9.5 4.5V19.5M9.5 4.5C13 4.5 15 6.2 15 8.8C15 11.4 13 12.9 9.5 12.9" stroke="#f8fafc" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M4.5 16.8L13.5 13.6C15.8 12.8 19.5 13.4 19.5 15.4C19.5 17.3 16.2 17.8 13.2 16.6" stroke="#fbbf24" stroke-width="2.1" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-base sm:text-lg font-extrabold tracking-tight text-white">PS5 АРЕНДА</span>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/30">@playstasion17</span>
+          </div>
+          <p id="hdr-city" class="text-xs text-slate-300 truncate">Шымкент • Тек Stud-Home-да</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <div class="inline-flex rounded-xl bg-slate-950/80 border border-white/15 p-1" role="group" aria-label="Language toggle">
+          <button id="lang-kk" type="button" onclick="setLanguage('kk')" class="px-3 py-1.5 rounded-lg text-xs font-bold tracking-wide bg-amber-400 text-slate-950 transition">
+            ҚАЗ
+          </button>
+          <button id="lang-ru" type="button" onclick="setLanguage('ru')" class="px-3 py-1.5 rounded-lg text-xs font-bold tracking-wide text-slate-300 hover:text-white transition">
+            РУС
+          </button>
+        </div>
+
+        <a href="https://wa.me/77066200772" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-bold transition shadow-lg shadow-emerald-950/50">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.02c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.15-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.29.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.71-.17 1.39z"/>
+          </svg>
+          <span>WhatsApp</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Hero & Stud-Home Visual Feature -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 mb-6 sm:mb-8">
+      <!-- Left Editorial Statement -->
+      <div class="lg:col-span-7 glass-panel-strong rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-400/10 border border-cyan-300/25 text-cyan-200 text-xs font-semibold tracking-wider uppercase mb-4">
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+            <span id="hero-eyebrow">STUD-HOME • PLAYSTATION 5</span>
+          </div>
+
+          <h1 id="hero-title" class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight mb-3">
+            PlayStation 5 арендасы — тек Stud-Home-да
+          </h1>
+
+          <p id="hero-subtitle" class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
+            Кешкі демалыс, достармен отырыс немесе бөлмедегі ойын кеші үшін таза консоль мен жаңа джойстиктерді тікелей Stud-Home ішінде жеткіземіз.
+          </p>
+        </div>
+
+        <!-- 3 Key Perks from Poster -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+          <div class="rounded-2xl bg-slate-950/65 border border-white/10 p-3.5">
+            <div class="text-amber-400 mb-1.5">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 17H3v-6l2-5h9l4 5h3v6h-2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="7.5" cy="17.5" r="2"/>
+                <circle cx="17.5" cy="17.5" r="2"/>
+              </svg>
+            </div>
+            <div id="perk-1-title" class="text-xs sm:text-sm font-bold text-white">Тегін жеткізу</div>
+            <div id="perk-1-sub" class="text-xs text-slate-400 mt-0.5">Тек Stud-Home-да</div>
+          </div>
+
+          <div class="rounded-2xl bg-slate-950/65 border border-white/10 p-3.5">
+            <div class="text-cyan-300 mb-1.5">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 7v5l3 2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div id="perk-2-title" class="text-xs sm:text-sm font-bold text-white">Жылдам рәсімдеу</div>
+            <div id="perk-2-sub" class="text-xs text-slate-400 mt-0.5">Артық қағазбастылықсыз</div>
+          </div>
+
+          <div class="rounded-2xl bg-slate-950/65 border border-white/10 p-3.5">
+            <div class="text-amber-400 mb-1.5">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 3l7 3v6c0 5-3.2 8.2-7 9-3.8-.8-7-4-7-9V6l7-3z"/>
+                <path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div id="perk-3-title" class="text-xs sm:text-sm font-bold text-white">Таза консоль &amp; жаңа джойстиктер</div>
+            <div id="perk-3-sub" class="text-xs text-slate-400 mt-0.5">Тексерілген жиынтық</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Stud-Home Visual Card -->
+      <div class="lg:col-span-5 glass-panel rounded-3xl overflow-hidden flex flex-col justify-between">
+        <div class="relative bg-slate-950/70 border-b border-white/10">
+          <!-- Top-Left Red News Badge -->
+          <span id="news-badge" class="absolute top-3 left-3 z-10 inline-flex items-center px-3 py-1 rounded-lg bg-red-600 text-white text-xs font-extrabold tracking-wide shadow-lg shadow-red-950/70 border border-red-400/40">
+            Жаңалықтар
+          </span>
+
+          <svg viewBox="0 0 480 236" class="w-full h-52 sm:h-56 object-cover block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stud-Home building with Lucia and Jason walking together">
+            <defs>
+              <linearGradient id="cardSky" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0b1326" />
+                <stop offset="55%" stop-color="#1e293b" />
+                <stop offset="100%" stop-color="#9a3412" />
+              </linearGradient>
+              <linearGradient id="cardTower" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#1e293b" />
+                <stop offset="100%" stop-color="#334155" />
+              </linearGradient>
+            </defs>
+            <rect width="480" height="236" fill="url(#cardSky)" />
+            <circle cx="385" cy="54" r="90" fill="#f59e0b" opacity="0.22" />
+
+            <!-- Stud-Home Building -->
+            <g transform="translate(262, 16)">
+              <rect x="0" y="0" width="186" height="192" rx="8" fill="url(#cardTower)" stroke="#94a3b8" stroke-opacity="0.35" />
+              <rect x="46" y="6" width="14" height="180" fill="#d97706" opacity="0.72" />
+              <rect x="124" y="6" width="14" height="180" fill="#d97706" opacity="0.72" />
+              <!-- Windows -->
+              <rect x="16" y="18" width="22" height="16" rx="2" fill="#fde68a" opacity="0.85" />
+              <rect x="70" y="18" width="44" height="16" rx="2" fill="#bae6fd" opacity="0.45" />
+              <rect x="148" y="18" width="22" height="16" rx="2" fill="#fde68a" opacity="0.9" />
+
+              <rect x="16" y="46" width="22" height="16" rx="2" fill="#bae6fd" opacity="0.4" />
+              <rect x="70" y="46" width="44" height="16" rx="2" fill="#fde68a" opacity="0.8" />
+              <rect x="148" y="46" width="22" height="16" rx="2" fill="#bae6fd" opacity="0.5" />
+
+              <rect x="16" y="74" width="22" height="16" rx="2" fill="#fde68a" opacity="0.75" />
+              <rect x="70" y="74" width="44" height="16" rx="2" fill="#fde68a" opacity="0.65" />
+              <rect x="148" y="74" width="22" height="16" rx="2" fill="#fde68a" opacity="0.88" />
+
+              <rect x="16" y="102" width="22" height="16" rx="2" fill="#fde68a" opacity="0.9" />
+              <rect x="70" y="102" width="44" height="16" rx="2" fill="#bae6fd" opacity="0.4" />
+              <rect x="148" y="102" width="22" height="16" rx="2" fill="#fde68a" opacity="0.7" />
+
+              <rect x="30" y="138" width="126" height="32" rx="6" fill="#090d16" stroke="#fbbf24" stroke-opacity="0.78" />
+              <text x="93" y="159" text-anchor="middle" fill="#fbbf24" font-size="13" font-weight="800" letter-spacing="2">STUD-HOME</text>
+            </g>
+
+            <!-- Lucia and Jason Walking Together Toward Stud-Home -->
+            <g transform="translate(152, 92)">
+              <!-- Ground shadow -->
+              <ellipse cx="48" cy="112" rx="44" ry="7" fill="#030712" opacity="0.65" />
+
+              <!-- Lucia (left, walking forward/right-back toward Stud-Home) -->
+              <g transform="translate(8, 12)">
+                <!-- Ponytail & Head -->
+                <path d="M24 6 C17 6 14 14 12 24 C15 22 18 19 20 15" fill="#7c2d12" />
+                <circle cx="24" cy="11" r="7.5" fill="#fed7aa" />
+                <path d="M17 10 C17.5 5 22 3 27 4.5 C30 5.5 31.5 8 31.5 11 C28 9 23 8.5 17 10 Z" fill="#7c2d12" />
+                <!-- Dark cropped top -->
+                <path d="M18 19 L30 19 L32 37 L16 37 Z" fill="#1e293b" />
+                <!-- Denim shorts -->
+                <path d="M16 37 L32 37 L33 50 L25 50 L24 44 L23 50 L15 50 Z" fill="#38bdf8" opacity="0.82" />
+                <!-- Legs walking -->
+                <path d="M19 50 L16 86 L21 86 L24 50 Z" fill="#fed7aa" />
+                <path d="M26 50 L31 85 L36 85 L31 50 Z" fill="#fed7aa" />
+                <!-- Shoes -->
+                <rect x="13" y="85" width="9" height="5" rx="2" fill="#f8fafc" />
+                <rect x="29" y="84" width="10" height="5" rx="2" fill="#f8fafc" />
+                <!-- Arm holding hand with Jason -->
+                <path d="M30 22 L42 36" stroke="#fed7aa" stroke-width="4.5" stroke-linecap="round" />
+              </g>
+
+              <!-- Jason (right, walking alongside Lucia with backpack) -->
+              <g transform="translate(46, 6)">
+                <!-- Backpack -->
+                <rect x="28" y="17" width="13" height="28" rx="4" fill="#334155" stroke="#94a3b8" stroke-opacity="0.35" />
+                <!-- Head -->
+                <circle cx="20" cy="10" r="8" fill="#fdba74" />
+                <path d="M12 9 C13 4 21 2 27 6 C25 7 21 7 12 9 Z" fill="#451a03" />
+                <!-- White t-shirt -->
+                <path d="M11 19 L29 19 L31 44 L10 44 Z" fill="#f1f5f9" />
+                <!-- Camo cargo shorts -->
+                <path d="M10 44 L31 44 L32 58 L22 58 L20.5 51 L19 58 L10 58 Z" fill="#4d7c0f" />
+                <!-- Legs walking -->
+                <path d="M13 58 L10 92 L16 92 L19 58 Z" fill="#fdba74" />
+                <path d="M22 58 L27 92 L33 92 L27 58 Z" fill="#fdba74" />
+                <!-- Sneakers -->
+                <rect x="7" y="91" width="10" height="5" rx="2" fill="#0f172a" />
+                <rect x="25" y="91" width="11" height="5" rx="2" fill="#0f172a" />
+                <!-- Arm holding hand with Lucia -->
+                <path d="M11 22 L-4 36" stroke="#fdba74" stroke-width="4.5" stroke-linecap="round" />
+              </g>
+            </g>
+
+            <!-- Ground strip -->
+            <rect x="0" y="204" width="480" height="32" fill="#070b14" />
+            <text x="24" y="224" fill="#e2e8f0" font-size="12" font-weight="700" letter-spacing="1.2">STUD-HOME • ЛЮСИЯ МЕН ДЖЕЙСОН</text>
+          </svg>
+        </div>
+
+        <div class="p-5 flex-1 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span id="studhome-badge" class="text-xs font-bold uppercase tracking-wider text-amber-400">Тек Stud-Home-да</span>
+              <span class="text-xs text-cyan-300 font-semibold">@playstasion17</span>
+            </div>
+            <p id="studhome-desc" class="text-sm text-slate-200 font-medium leading-relaxed">
+              «GTA6, Люсия мен Джейсон Stud-Home-ға келді — оларды өз бөлмелеріңе шақырып бірге көңіл көтеруге болады!»
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+            <span id="contact-wa-label">WhatsApp: +7 706 620 0772</span>
+            <a href="#discount-game" id="hero-discount-link" class="text-amber-300 hover:text-amber-200 font-semibold">Скидка ұтып ал →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GTA VI: Leonida Loot — Interactive Discount Mini-Game -->
+    <section id="discount-game" class="glass-panel-strong rounded-3xl p-5 sm:p-8 mb-6 sm:mb-8 relative overflow-hidden border border-amber-400/30">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
+        <!-- Left Game Briefing & Prize Status -->
+        <div class="lg:col-span-6 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/35 text-amber-300 text-xs font-extrabold tracking-wider uppercase">
+            <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
+            <span id="game-kicker">GTA VI: LEONIDA LOOT • СӘТТІЛІК ОЙЫНЫ</span>
+          </div>
+
+          <h2 id="game-title" class="text-2xl sm:text-3xl font-black text-white tracking-tight leading-tight">
+            Сәттілік рулеткасын айналдырып, скидка ұтып ал!
+          </h2>
+
+          <p id="game-subtitle" class="text-sm text-slate-300 leading-relaxed">
+            Люсия мен Джейсонның сейфін ашып, -500 ₸, -10%, -1000 ₸, -15% VIP немесе +2 тегін сағат бонусын иелен. Ұтыс промокоды төмендегі брондау бағасына автоматты түрде қосылады!
+          </p>
+
+          <!-- Won Prize Card (shown when won or restored from localStorage) -->
+          <div id="won-prize-box" class="hidden rounded-2xl bg-gradient-to-br from-amber-500/20 via-slate-950/90 to-cyan-500/15 border border-amber-400/50 p-4 sm:p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span id="won-badge-label" class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">
+                Сіздің ұтысыңыз белсенді!
+              </span>
+              <span id="won-promo-code" class="px-3 py-1 rounded-lg bg-slate-950 border border-amber-400/60 text-amber-300 font-mono text-xs font-black tracking-widest">
+                LUCIA10
+              </span>
+            </div>
+
+            <div class="flex items-baseline justify-between gap-3">
+              <div>
+                <div id="won-prize-headline" class="text-xl sm:text-2xl font-black text-white">-10% СКИДКА</div>
+                <p id="won-prize-note" class="text-xs text-slate-300 mt-0.5">Калькуляторда жеңілдік есептелді</p>
+              </div>
+              <a href="#booking-calculator" id="won-use-btn" class="shrink-0 px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition">
+                Қолдану ↓
+              </a>
+            </div>
+          </div>
+
+          <!-- Spin & Share for Extra Spin Controls -->
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button
+              id="spin-wheel-btn"
+              type="button"
+              onclick="spinDiscountWheel()"
+              class="px-5 py-3.5 rounded-xl bg-gradient-to-r from-amber-400 via-orange-400 to-amber-300 hover:brightness-110 disabled:opacity-50 disabled:cursor-not-allowed text-slate-950 font-black text-sm tracking-wide shadow-lg shadow-amber-950/60 transition cursor-pointer flex items-center gap-2"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                <path d="M21 12a9 9 0 1 1-3-6.7L21 8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M21 3v5h-5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span id="spin-btn-text">Рулетканы айналдыру (1 тегін)</span>
+            </button>
+
+            <button
+              id="share-extra-spin-btn"
+              type="button"
+              onclick="shareForExtraSpin()"
+              class="hidden px-4 py-3.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/40 text-cyan-200 font-bold text-xs sm:text-sm transition cursor-pointer flex items-center gap-2"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <circle cx="18" cy="5" r="3"/>
+                <circle cx="6" cy="12" r="3"/>
+                <circle cx="18" cy="19" r="3"/>
+                <path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/>
+              </svg>
+              <span id="share-btn-text">Досыңмен бөліс — тағы 1 мүмкіндік</span>
+            </button>
+          </div>
+
+          <p id="game-spins-status" class="text-xs font-semibold text-slate-400">
+            Қалған мүмкіндік: 1 • Тек Stud-Home клиенттеріне
+          </p>
+        </div>
+
+        <!-- Right Interactive Neon Wheel -->
+        <div class="lg:col-span-6 flex flex-col items-center justify-center">
+          <div class="relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center">
+            <!-- Top Neon Pointer -->
+            <div id="wheel-pointer" class="absolute -top-3 left-1/2 -translate-x-1/2 z-20 drop-shadow-[0_4px_12px_rgba(244,63,94,0.85)]" aria-hidden="true">
+              <svg width="32" height="36" viewBox="0 0 32 36" fill="none">
+                <path d="M16 35L3 8C1.5 4.8 3.8 1 7.4 1H24.6C28.2 1 30.5 4.8 29 8L16 35Z" fill="#f43f5e" stroke="#fef08a" stroke-width="2"/>
+                <circle cx="16" cy="9" r="3.5" fill="#fef08a"/>
+              </svg>
+            </div>
+
+            <!-- Rotating Wheel Container -->
+            <div class="w-full h-full rounded-full roulette-ring overflow-hidden relative bg-slate-950">
+              <svg id="roulette-wheel-svg" viewBox="0 0 320 320" class="w-full h-full wheel-canvas-transition block" role="img" aria-label="GTA VI Neon Discount Roulette Wheel">
+                <g id="wheel-segments-group"></g>
+              </svg>
+
+              <!-- Center Hub Button -->
+              <button
+                type="button"
+                onclick="spinDiscountWheel()"
+                aria-label="Spin wheel center"
+                class="absolute inset-0 m-auto w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-slate-950 border-2 border-amber-400 shadow-[0_0_24px_rgba(245,158,11,0.55)] flex flex-col items-center justify-center text-center cursor-pointer hover:scale-105 transition z-10"
+              >
+                <span class="text-[10px] font-black tracking-widest text-amber-400 uppercase">GTA VI</span>
+                <span id="hub-spin-label" class="text-xs font-extrabold text-white leading-tight">SPIN</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tariffs & Interactive Booking Calculator -->
+    <section id="booking-calculator" class="glass-panel-strong rounded-3xl p-5 sm:p-8 mb-6 sm:mb-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+        <div>
+          <p id="calc-kicker" class="text-xs font-bold uppercase tracking-widest text-amber-400 mb-1">Тарифтер &amp; Калькулятор</p>
+          <h2 id="calc-title" class="text-xl sm:text-2xl font-extrabold text-white">Аренда пакетін таңдаңыз</h2>
+        </div>
+        <p id="calc-note" class="text-xs text-slate-400">Бағалар тенгемен (₸) көрсетілген</p>
+      </div>
+
+      <!-- Tariff Selection Cards (24 часа 5990 ₸, Ночь 3990 ₸, 2+1 пакет) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-4 mb-7" role="radiogroup" aria-label="Rental packages">
+        <!-- 24 часа / 24 сағат — 5990 ₸ -->
+        <button id="tariff-24h" type="button" onclick="selectPackage('24h')" class="tariff-option is-selected text-left rounded-2xl p-4 sm:p-5 bg-slate-950/65 border border-white/15 cursor-pointer">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span id="pkg-24h-label" class="text-xs font-extrabold uppercase tracking-wider text-amber-300">24 сағат</span>
+            <span id="pkg-24h-tag" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white/10 text-slate-200">Тәулік</span>
+          </div>
+          <div class="text-2xl sm:text-3xl font-black text-white tracking-tight mb-1.5">5 990 ₸</div>
+          <p id="pkg-24h-desc" class="text-xs text-slate-300 leading-relaxed">Толық тәулік аренда, тегін жеткізу және тексерілген жиынтық.</p>
+        </button>
+
+        <!-- Ночь / Түн — 3990 ₸ -->
+        <button id="tariff-night" type="button" onclick="selectPackage('night')" class="tariff-option text-left rounded-2xl p-4 sm:p-5 bg-slate-950/65 border border-white/15 cursor-pointer">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span id="pkg-night-label" class="text-xs font-extrabold uppercase tracking-wider text-cyan-300">Түн / Ночь</span>
+            <span id="pkg-night-tag" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white/10 text-slate-200">Кешкі-түнгі</span>
+          </div>
+          <div class="text-2xl sm:text-3xl font-black text-white tracking-tight mb-1.5">3 990 ₸</div>
+          <p id="pkg-night-desc" class="text-xs text-slate-300 leading-relaxed">Түнгі уақытқа тиімді аренда, жылдам рәсімдеу.</p>
+        </button>
+
+        <!-- 2+1 пакет -->
+        <button id="tariff-2plus1" type="button" onclick="selectPackage('2plus1')" class="tariff-option text-left rounded-2xl p-4 sm:p-5 bg-slate-950/65 border border-white/15 cursor-pointer">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span id="pkg-2plus1-label" class="text-xs font-extrabold uppercase tracking-wider text-amber-300">2+1 пакет</span>
+            <span id="pkg-2plus1-tag" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200">3 тәулік</span>
+          </div>
+          <div class="text-2xl sm:text-3xl font-black text-white tracking-tight mb-1.5">11 980 ₸</div>
+          <p id="pkg-2plus1-desc" class="text-xs text-slate-300 leading-relaxed">2 тәулік төлеп, 3-ші тәулікті бонус ретінде алыңыз.</p>
+        </button>
+      </div>
+
+      <div class="editorial-divider mb-7"></div>
+
+      <!-- Booking Form & Total Summary -->
+      <form onsubmit="submitWhatsAppBooking(event)" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-4">
+          <div>
+            <label id="lbl-room-address" for="input-address" class="block text-xs sm:text-sm font-semibold text-slate-200 mb-1.5">
+              Бөлме нөмірі (тек Stud-Home)
+            </label>
+            <input
+              id="input-address"
+              type="text"
+              value="Stud-Home, "
+              required
+              placeholder="Stud-Home, 412 бөлме"
+              class="w-full rounded-xl bg-slate-950/80 border border-white/15 focus:border-amber-400 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition"
+            />
+            <p id="lbl-only-studhome" class="text-xs text-amber-300/90 mt-1.5">
+              Назар аударыңыз: қызмет тек Stud-Home-да көрсетіледі.
+            </p>
+          </div>
+
+          <div>
+            <label id="lbl-name-note" for="input-note" class="block text-xs sm:text-sm font-semibold text-slate-200 mb-1.5">
+              Есіміңіз немесе уақыт бойынша ескертпе
+            </label>
+            <input
+              id="input-note"
+              type="text"
+              placeholder="Мысалы: Әлихан, бүгін кешке"
+              class="w-full rounded-xl bg-slate-950/80 border border-white/15 focus:border-amber-400 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition"
+            />
+          </div>
+        </div>
+
+        <!-- Calculated Summary & WhatsApp Action -->
+        <div class="lg:col-span-5 rounded-2xl bg-slate-950/75 border border-white/15 p-5 space-y-4">
+          <div class="flex items-center justify-between text-xs text-slate-400">
+            <span id="sum-pkg-caption">Таңдалған пакет</span>
+            <span id="sum-pkg-name" class="font-bold text-slate-200">24 сағат</span>
+          </div>
+
+          <div class="flex items-center justify-between text-xs text-slate-400">
+            <span id="sum-delivery-caption">Локация (Тек Stud-Home)</span>
+            <span id="sum-delivery-val" class="font-bold text-emerald-400">Тегін • Stud-Home</span>
+          </div>
+
+          <!-- Active Promo Code Badge inside Calculator -->
+          <div id="calc-promo-row" class="hidden rounded-xl bg-amber-400/12 border border-amber-400/35 px-3 py-2.5 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span id="calc-promo-tag" class="text-[11px] font-black uppercase tracking-wider text-amber-300">ПРОМОКОД:</span>
+                <span id="calc-promo-code" class="font-mono text-xs font-black text-white">LUCIA10</span>
+              </div>
+              <div id="calc-promo-desc" class="text-xs font-semibold text-emerald-300 truncate">-10% жеңілдік белсенді</div>
+            </div>
+            <button
+              id="calc-promo-toggle-btn"
+              type="button"
+              onclick="togglePromoApplication()"
+              class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-white/15 text-[11px] font-bold text-slate-200 transition cursor-pointer"
+            >
+              Алып тастау
+            </button>
+          </div>
+
+          <div class="editorial-divider"></div>
+
+          <div class="flex items-baseline justify-between gap-2">
+            <span id="sum-total-label" class="text-sm font-bold text-slate-200">Есептелген сома</span>
+            <div class="text-right">
+              <div id="sum-original-price" class="hidden text-xs sm:text-sm font-bold text-slate-400 line-through">5 990 ₸</div>
+              <span id="sum-total-price" class="text-2xl sm:text-3xl font-black text-amber-400">5 990 ₸</span>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2 transition shadow-lg shadow-emerald-950/60 cursor-pointer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.02c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.15-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.29.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.71-.17 1.39z"/>
+            </svg>
+            <span id="btn-wa-text">WhatsApp арқылы брондау</span>
+          </button>
+
+          <button type="button" onclick="copyBookingSummary()" class="w-full py-2.5 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 font-semibold text-xs transition cursor-pointer">
+            <span id="btn-copy-text">Хабарлама мәтінін көшіру</span>
+          </button>
+
+          <p id="copy-feedback" class="text-center text-xs font-semibold text-emerald-400 min-h-[18px]" aria-live="polite"></p>
+        </div>
+      </form>
+    </section>
+
+    <!-- Footer with Instagram & WhatsApp -->
+    <footer class="glass-panel rounded-2xl px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-300">
+      <div class="flex items-center gap-2 font-semibold">
+        <span>PS5 АРЕНДА • ШЫМКЕНТ</span>
+        <span class="text-slate-600">•</span>
+        <a href="https://instagram.com/playstasion17" target="_blank" rel="noopener noreferrer" class="text-amber-300 hover:text-amber-200 font-bold">
+          Instagram: @playstasion17
+        </a>
+      </div>
+
+      <a href="https://wa.me/77066200772" target="_blank" rel="noopener noreferrer" class="text-emerald-300 hover:text-emerald-200 font-bold">
+        WhatsApp: +7 706 620 0772
+      </a>
+    </footer>
+  </div>
+
+  <!-- Floating GTA VI / Vice City Synthwave Music Player Widget -->
+  <div id="gta-music-widget" class="fixed bottom-4 right-4 z-50 max-w-[calc(100vw-2rem)] sm:max-w-xs glass-panel-strong rounded-2xl px-3.5 py-2.5 border border-amber-400/35 shadow-2xl flex items-center gap-3">
+    <!-- Custom MP3 Audio Element: place your own music.mp3 next to index.html -->
+    <audio id="custom-mp3-audio" src="gta6.m4a" data-track-name="GTAVI: Flower In A Hurricane" loop preload="metadata"></audio>
+
+    <button
+      id="music-toggle-btn"
+      type="button"
+      onclick="toggleSynthMusic()"
+      aria-label="Play or pause GTA VI synthwave soundtrack"
+      class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 via-orange-500 to-rose-500 hover:brightness-110 text-slate-950 flex items-center justify-center shrink-0 shadow-lg shadow-amber-950/50 transition cursor-pointer"
+    >
+      <svg id="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.86-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/>
+      </svg>
+      <svg id="icon-pause" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <rect x="6" y="5" width="4" height="14" rx="1"/>
+        <rect x="14" y="5" width="4" height="14" rx="1"/>
+      </svg>
+    </button>
+
+    <div class="min-w-0 flex-1">
+      <div class="flex items-center justify-between gap-2">
+        <span id="music-track-title" class="text-xs font-extrabold text-white truncate">GTA VI — Vice City Theme (Love Is A Long Road Vibe)</span>
+        <div id="music-eq" class="flex items-end gap-0.5 h-4 shrink-0" aria-hidden="true">
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 mt-1">
+        <span id="music-status-label" class="text-[11px] font-semibold text-amber-300 truncate">Музыканы қосу</span>
+        <input
+          id="music-volume"
+          type="range"
+          min="0"
+          max="100"
+          value="55"
+          aria-label="Volume"
+          oninput="updateSynthVolume(this.value)"
+          class="synth-slider w-16 sm:w-20 shrink-0"
+        />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Rental package configuration (strictly preserving poster prices & options)
+      const PACKAGES = {
+        '24h': {
+          price: 5990,
+          priceFormatted: '5 990 ₸',
+          kkName: '24 сағат',
+          ruName: '24 часа'
+        },
+        night: {
+          price: 3990,
+          priceFormatted: '3 990 ₸',
+          kkName: 'Түн (Ночь)',
+          ruName: 'Ночь'
+        },
+        '2plus1': {
+          price: 11980,
+          priceFormatted: '11 980 ₸',
+          kkName: '2+1 пакет',
+          ruName: '2+1 пакет'
+        }
+      };
+
+      // Bilingual dictionary (Kazakh default 'kk', Russian 'ru')
+      const I18N = {
+        kk: {
+          hdrCity: 'Шымкент • Тек Stud-Home-да',
+          heroEyebrow: 'STUD-HOME • PLAYSTATION 5',
+          heroTitle: 'PlayStation 5 арендасы — тек Stud-Home-да',
+          heroSubtitle: 'Кешкі демалыс, достармен отырыс немесе бөлмедегі ойын кеші үшін таза консоль мен жаңа джойстиктерді тікелей Stud-Home ішінде жеткіземіз.',
+          perk1Title: 'Тегін жеткізу',
+          perk1Sub: 'Тек Stud-Home-да',
+          perk2Title: 'Жылдам рәсімдеу',
+          perk2Sub: 'Артық қағазбастылықсыз',
+          perk3Title: 'Таза консоль & жаңа джойстиктер',
+          perk3Sub: 'Тексерілген жиынтық',
+          newsBadge: 'Жаңалықтар',
+          studhomeBadge: 'Тек Stud-Home-да',
+          studhomeDesc: '«GTA6, Люсия мен Джейсон Stud-Home-ға келді — оларды өз бөлмелеріңе шақырып бірге көңіл көтеруге болады!»',
+          contactWaLabel: 'WhatsApp: +7 706 620 0772',
+          calcKicker: 'Тарифтер & Калькулятор',
+          calcTitle: 'Аренда пакетін таңдаңыз',
+          calcNote: 'Бағалар тенгемен (₸) көрсетілген • Тек Stud-Home-да',
+          pkg24hLabel: '24 сағат',
+          pkg24hTag: 'Тәулік',
+          pkg24hDesc: 'Толық тәулік аренда, тегін жеткізу және тексерілген жиынтық.',
+          pkgNightLabel: 'Ночь',
+          pkgNightTag: 'Түнгі',
+          pkgNightDesc: 'Түнгі уақытқа тиімді аренда, жылдам рәсімдеу.',
+          pkg2plus1Label: '2+1 пакет',
+          pkg2plus1Tag: '3 тәулік',
+          pkg2plus1Desc: '2 тәулік төлеп, 3-ші тәулікті бонус ретінде алыңыз.',
+          lblRoomAddress: 'Бөлме нөмірі (тек Stud-Home)',
+          phRoomAddress: 'Stud-Home, 412 бөлме',
+          lblOnlyStudhome: 'Назар аударыңыз: қызмет тек Stud-Home-да көрсетіледі.',
+          lblNameNote: 'Есіміңіз немесе уақыт бойынша ескертпе',
+          phNameNote: 'Мысалы: Әлихан, бүгін кешке',
+          sumPkgCaption: 'Таңдалған пакет',
+          sumDeliveryCaption: 'Локация (Тек Stud-Home)',
+          sumDeliveryVal: 'Тегін • Stud-Home',
+          sumTotalLabel: 'Есептелген сома',
+          btnWaText: 'WhatsApp арқылы брондау',
+          btnCopyText: 'Хабарлама мәтінін көшіру',
+          copiedText: 'Мәтін алмасу буферіне көшірілді.',
+          musicTitle: 'GTA VI — Vice City Theme (Love Is A Long Road Vibe)',
+          musicPlayHint: 'Музыканы қосу',
+          musicPlaying: 'Ойнап тұр',
+          musicMuted: 'Дыбыссыз',
+          heroDiscountLink: 'Скидка ұтып ал →',
+          gameKicker: 'GTA VI: LEONIDA LOOT • СӘТТІЛІК ОЙЫНЫ',
+          gameTitle: 'Сәттілік рулеткасын айналдырып, скидка ұтып ал!',
+          gameSubtitle: 'Люсия мен Джейсонның сейфін ашып, -500 ₸, -10%, -1000 ₸, -15% VIP, 99% немесе +2 тегін сағат бонусын иелен. Ұтыс промокоды төмендегі брондау бағасына автоматты түрде қосылады!',
+          wonBadgeLabel: 'Сіздің ұтысыңыз белсенді!',
+          wonPrizeNote: 'Калькуляторда жеңілдік автоматты түрде есептелді',
+          wonUseBtn: 'Қолдану ↓',
+          spinBtnReady: 'Рулетканы айналдыру',
+          spinBtnSpinning: 'Айналуда...',
+          spinBtnUsed: 'Мүмкіндік қолданылды',
+          shareBtnText: 'Досыңмен бөліс — тағы 1 мүмкіндік',
+          shareCopiedMsg: 'Сілтеме көшірілді! Тағы 1 айналдыру мүмкіндігі берілді!',
+          spinsRemainingPrefix: 'Қалған мүмкіндік:',
+          spinsSuffix: '• Тек Stud-Home клиенттеріне',
+          calcPromoTag: 'ПРОМОКОД:',
+          calcPromoRemove: 'Алып тастау',
+          calcPromoReapply: 'Қайта қосу',
+          calcPromoPaused: 'Промокод уақытша өшірілді',
+          hubSpinLabel: 'АЙНАЛДЫР'
+        },
+        ru: {
+          hdrCity: 'Шымкент • Только в Stud-Home',
+          heroEyebrow: 'STUD-HOME • PLAYSTATION 5',
+          heroTitle: 'Аренда PlayStation 5 — только в Stud-Home',
+          heroSubtitle: 'Быстро доставим чистую консоль и новые джойстики прямо в Stud-Home для вечера с друзьями или отдыха в комнате.',
+          perk1Title: 'Бесплатная доставка',
+          perk1Sub: 'Только в Stud-Home',
+          perk2Title: 'Быстрое оформление',
+          perk2Sub: 'Без лишней волокиты',
+          perk3Title: 'Чистые консоли и новые джойстики',
+          perk3Sub: 'Проверенный комплект',
+          newsBadge: 'Новости',
+          studhomeBadge: 'Только в Stud-Home',
+          studhomeDesc: '«GTA6, Люсия и Джейсон прибыли в Stud-Home — пригласите их к себе в комнату и повеселитесь вместе!»',
+          contactWaLabel: 'WhatsApp: +7 706 620 0772',
+          calcKicker: 'Тарифы и Калькулятор',
+          calcTitle: 'Выберите пакет аренды',
+          calcNote: 'Цены указаны в тенге (₸) • Только в Stud-Home',
+          pkg24hLabel: '24 часа',
+          pkg24hTag: 'Сутки',
+          pkg24hDesc: 'Аренда на 24 часа, бесплатная доставка и проверенный комплект.',
+          pkgNightLabel: 'Ночь',
+          pkgNightTag: 'Ночь',
+          pkgNightDesc: 'Выгодный ночной тариф и быстрое оформление.',
+          pkg2plus1Label: '2+1 пакет',
+          pkg2plus1Tag: '3 суток',
+          pkg2plus1Desc: 'Оплачивайте 2 суток и получайте 3-и сутки в пакете.',
+          lblRoomAddress: 'Номер комнаты (только Stud-Home)',
+          phRoomAddress: 'Stud-Home, комн. 412',
+          lblOnlyStudhome: 'Внимание: аренда и доставка работают только в Stud-Home.',
+          lblNameNote: 'Ваше имя или комментарий по времени',
+          phNameNote: 'Например: Алихан, сегодня вечером',
+          sumPkgCaption: 'Выбранный пакет',
+          sumDeliveryCaption: 'Локация (Только Stud-Home)',
+          sumDeliveryVal: 'Бесплатно • Stud-Home',
+          sumTotalLabel: 'Итого к оплате',
+          btnWaText: 'Забронировать в WhatsApp',
+          btnCopyText: 'Скопировать текст заявки',
+          copiedText: 'Текст заявки скопирован.',
+          musicTitle: 'GTA VI — Vice City Theme (Love Is A Long Road Vibe)',
+          musicPlayHint: 'Включить музыку',
+          musicPlaying: 'Играет',
+          musicMuted: 'Без звука',
+          heroDiscountLink: 'Выиграть скидку →',
+          gameKicker: 'GTA VI: LEONIDA LOOT • КОЛЕСО УДАЧИ',
+          gameTitle: 'Крути неоновую рулетку и забери свою скидку!',
+          gameSubtitle: 'Взломай удачу Люсии и Джейсона: выиграй -500 ₸, -10%, -1000 ₸, -15% VIP, 99% или +2 бесплатных часа. Промокод сразу применится к калькулятору бронирования ниже!',
+          wonBadgeLabel: 'Ваш выигрыш активен!',
+          wonPrizeNote: 'Скидка уже учтена в расчёте ниже',
+          wonUseBtn: 'К расчёту ↓',
+          spinBtnReady: 'Крутить рулетку',
+          spinBtnSpinning: 'Крутится...',
+          spinBtnUsed: 'Попытка использована',
+          shareBtnText: 'Поделись с другом — ещё 1 попытка',
+          shareCopiedMsg: 'Ссылка скопирована! Открыта 1 дополнительная попытка!',
+          spinsRemainingPrefix: 'Осталось попыток:',
+          spinsSuffix: '• Только для клиентов Stud-Home',
+          calcPromoTag: 'ПРОМОКОД:',
+          calcPromoRemove: 'Убрать',
+          calcPromoReapply: 'Применить',
+          calcPromoPaused: 'Промокод временно отключён',
+          hubSpinLabel: 'КРУТИТЬ'
+        }
+      };
+
+      let activeLang = 'kk';
+      let activePackageKey = '24h';
+
+      // GTA VI Neon Roulette Prizes & LocalStorage Persistence
+      const STORAGE_KEY = 'ps5_studhome_gta6_discount_v1';
+      const ROULETTE_PRIZES = [
+        {
+          id: 'stud500',
+          code: 'STUD500',
+          type: 'fixed',
+          value: 500,
+          winChance: 1,
+          kkLabel: '-500 ₸',
+          ruLabel: '-500 ₸',
+          kkFull: '-500 ₸ СКИДКА',
+          ruFull: '-500 ₸ СКИДКА',
+          color: '#1e293b',
+          accent: '#38bdf8'
+        },
+        {
+          id: 'lucia10',
+          code: 'LUCIA10',
+          type: 'percent',
+          value: 10,
+          winChance: 1,
+          kkLabel: '-10% СКИДКА',
+          ruLabel: '-10% СКИДКА',
+          kkFull: '-10% СКИДКА',
+          ruFull: '-10% СКИДКА',
+          color: '#0f172a',
+          accent: '#fbbf24'
+        },
+        {
+          id: 'jason1000',
+          code: 'JASON1000',
+          type: 'fixed',
+          value: 1000,
+          winChance: 1,
+          kkLabel: '-1000 ₸',
+          ruLabel: '-1000 ₸',
+          kkFull: '-1000 ₸ СКИДКА',
+          ruFull: '-1000 ₸ СКИДКА',
+          color: '#1e1b4b',
+          accent: '#f43f5e'
+        },
+        {
+          id: 'vice15',
+          code: 'VICE15',
+          type: 'percent',
+          value: 15,
+          winChance: 1,
+          kkLabel: '-15% VIP',
+          ruLabel: '-15% VIP',
+          kkFull: '-15% VIP СКИДКА',
+          ruFull: '-15% VIP СКИДКА',
+          color: '#0f172a',
+          accent: '#fbbf24'
+        },
+        {
+          id: 'bonus2h',
+          code: 'LEONIDA+2H',
+          type: 'hours',
+          value: 2,
+          winChance: 1,
+          kkLabel: '+2 ТЕГІН САҒАТ',
+          ruLabel: '+2 БЕСПЛ. ЧАСА',
+          kkFull: '+2 ТЕГІН САҒАТ БОНУС',
+          ruFull: '+2 БЕСПЛАТНЫХ ЧАСА',
+          color: '#172554',
+          accent: '#22d3ee'
+        },
+        {
+          id: 'home700',
+          code: 'HOME700',
+          type: 'fixed',
+          value: 700,
+          winChance: 1,
+          kkLabel: '-700 ₸',
+          ruLabel: '-700 ₸',
+          kkFull: '-700 ₸ СКИДКА',
+          ruFull: '-700 ₸ СКИДКА',
+          color: '#0f172a',
+          accent: '#34d399'
+        },
+        {
+          id: 'mega99',
+          code: 'LEONIDA99',
+          type: 'percent',
+          value: 99,
+          winChance: 0, // 0% chance to ever land on 99% discount
+          kkLabel: '99% СКИДКА',
+          ruLabel: '99% СКИДКА',
+          kkFull: '99% СКИДКА',
+          ruFull: '99% СКИДКА',
+          color: '#4c0519',
+          accent: '#fb7185'
+        }
+      ];
+
+      let wheelState = {
+        spinsLeft: 1,
+        sharedBonusClaimed: false,
+        wonPrizeId: null,
+        promoApplied: true,
+        currentRotation: 0
+      };
+      let isWheelSpinning = false;
+
+      function loadWheelState() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              wheelState = {
+                spinsLeft: typeof parsed.spinsLeft === 'number' ? parsed.spinsLeft : 1,
+                sharedBonusClaimed: Boolean(parsed.sharedBonusClaimed),
+                wonPrizeId: parsed.wonPrizeId || null,
+                promoApplied: parsed.promoApplied !== false,
+                currentRotation: typeof parsed.currentRotation === 'number' ? parsed.currentRotation : 0
+              };
+            }
+          }
+        } catch (e) {
+          // Ignore storage errors in restricted environments
+        }
+      }
+
+      function saveWheelState() {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(wheelState));
+        } catch (e) {
+          // Ignore storage errors
+        }
+      }
+
+      function formatTenge(amount) {
+        const rounded = Math.max(0, Math.round(amount));
+        return rounded.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₸';
+      }
+
+      function getActivePrize() {
+        if (!wheelState.wonPrizeId) return null;
+        return ROULETTE_PRIZES.find((p) => p.id === wheelState.wonPrizeId) || null;
+      }
+
+      function calculateDiscountedResult(basePrice) {
+        const prize = getActivePrize();
+        if (!prize || !wheelState.promoApplied) {
+          return {
+            hasDiscount: false,
+            finalPrice: basePrice,
+            savedAmount: 0,
+            isExtraHours: false
+          };
+        }
+
+        if (prize.type === 'fixed') {
+          const finalPrice = Math.max(0, basePrice - prize.value);
+          return {
+            hasDiscount: true,
+            finalPrice: finalPrice,
+            savedAmount: basePrice - finalPrice,
+            isExtraHours: false
+          };
+        }
+
+        if (prize.type === 'percent') {
+          const discount = Math.round((basePrice * prize.value) / 100);
+          const finalPrice = Math.max(0, basePrice - discount);
+          return {
+            hasDiscount: true,
+            finalPrice: finalPrice,
+            savedAmount: discount,
+            isExtraHours: false
+          };
+        }
+
+        // '+2 hours' bonus keeps base price and adds +2 free hours
+        return {
+          hasDiscount: true,
+          finalPrice: basePrice,
+          savedAmount: 0,
+          isExtraHours: true
+        };
+      }
+
+      function renderRouletteWheel() {
+        const group = document.getElementById('wheel-segments-group');
+        if (!group) return;
+
+        const cx = 160;
+        const cy = 160;
+        const r = 156;
+        const count = ROULETTE_PRIZES.length;
+        const sliceDeg = 360 / count;
+
+        let html = '';
+        ROULETTE_PRIZES.forEach((prize, idx) => {
+          const startDeg = -90 + idx * sliceDeg;
+          const endDeg = startDeg + sliceDeg;
+          const startRad = (startDeg * Math.PI) / 180;
+          const endRad = (endDeg * Math.PI) / 180;
+
+          const x1 = cx + r * Math.cos(startRad);
+          const y1 = cy + r * Math.sin(startRad);
+          const x2 = cx + r * Math.cos(endRad);
+          const y2 = cy + r * Math.sin(endRad);
+
+          const midDeg = startDeg + sliceDeg / 2;
+          const label = activeLang === 'kk' ? prize.kkLabel : prize.ruLabel;
+
+          html += `
+            <path d="M ${cx} ${cy} L ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 0 1 ${x2.toFixed(2)} ${y2.toFixed(2)} Z"
+                  fill="${prize.color}" stroke="rgba(255,255,255,0.16)" stroke-width="1.5" />
+            <g transform="translate(${cx}, ${cy}) rotate(${midDeg})">
+              <circle cx="${r - 14}" cy="0" r="3.5" fill="${prize.accent}" />
+              <text x="${r - 26}" y="4" text-anchor="end" fill="${prize.accent}" font-size="10.5" font-weight="900" letter-spacing="0.3">
+                ${label}
+              </text>
+            </g>
+          `;
+        });
+
+        group.innerHTML = html;
+
+        const svgEl = document.getElementById('roulette-wheel-svg');
+        if (svgEl && wheelState.currentRotation) {
+          svgEl.style.transition = 'none';
+          svgEl.style.transform = `rotate(${wheelState.currentRotation}deg)`;
+          void svgEl.offsetWidth;
+          svgEl.style.transition = '';
+        }
+      }
+
+      // Web Audio API Sound Effects for Wheel Ticks & Victory Fanfare
+      function playWheelTickSound(pitchMultiplier) {
+        if (!ensureAudioGraph()) return;
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(520 * (pitchMultiplier || 1), now);
+        osc.frequency.exponentialRampToValueAtTime(190, now + 0.035);
+
+        gain.gain.setValueAtTime(Math.max(0.08, currentVolume * 0.25), now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.04);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.045);
+
+        const pointer = document.getElementById('wheel-pointer');
+        if (pointer) {
+          pointer.classList.remove('pointer-tick');
+          void pointer.offsetWidth;
+          pointer.classList.add('pointer-tick');
+        }
+      }
+
+      function playWinFanfareSound() {
+        if (!ensureAudioGraph()) return;
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const notes = [523.25, 659.25, 783.99, 1046.50]; // C5 E5 G5 C6 Vice City victory chord
+        notes.forEach((freq, i) => {
+          const start = audioCtx.currentTime + i * 0.09;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(freq, start);
+
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(2200, start);
+
+          gain.gain.setValueAtTime(0.0001, start);
+          gain.gain.linearRampToValueAtTime(Math.max(0.12, currentVolume * 0.28), start + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.42);
+
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc.start(start);
+          osc.stop(start + 0.45);
+        });
+      }
+
+      function launchWinSparks() {
+        const wheelEl = document.getElementById('roulette-wheel-svg');
+        const rect = wheelEl ? wheelEl.getBoundingClientRect() : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0, height: 0 };
+        const originX = rect.left + rect.width / 2;
+        const originY = rect.top + rect.height / 2;
+        const colors = ['#fbbf24', '#f43f5e', '#22d3ee', '#34d399', '#f8fafc'];
+
+        for (let i = 0; i < 34; i++) {
+          const spark = document.createElement('span');
+          spark.className = 'spark-particle';
+          const angle = (Math.PI * 2 * i) / 34 + (Math.random() - 0.5) * 0.3;
+          const dist = 75 + Math.random() * 145;
+          const tx = Math.cos(angle) * dist;
+          const ty = Math.sin(angle) * dist - 25;
+          const size = 6 + Math.random() * 6;
+
+          spark.style.left = originX + 'px';
+          spark.style.top = originY + 'px';
+          spark.style.width = size + 'px';
+          spark.style.height = (size * 0.65) + 'px';
+          spark.style.backgroundColor = colors[i % colors.length];
+          spark.style.setProperty('--tx', tx.toFixed(1) + 'px');
+          spark.style.setProperty('--ty', ty.toFixed(1) + 'px');
+          spark.style.setProperty('--rot', Math.round((Math.random() - 0.5) * 540) + 'deg');
+
+          document.body.appendChild(spark);
+          window.setTimeout(() => {
+            if (spark.parentNode) spark.parentNode.removeChild(spark);
+          }, 1250);
+        }
+      }
+
+      function pickWeightedPrizeIndex() {
+        const eligibleIndices = [];
+        let totalWeight = 0;
+        ROULETTE_PRIZES.forEach((prize, idx) => {
+          const w = typeof prize.winChance === 'number' ? prize.winChance : 1;
+          if (w > 0) {
+            eligibleIndices.push({ idx, weight: w });
+            totalWeight += w;
+          }
+        });
+        if (!eligibleIndices.length) return 0;
+        let roll = Math.random() * totalWeight;
+        for (let i = 0; i < eligibleIndices.length; i++) {
+          roll -= eligibleIndices[i].weight;
+          if (roll <= 0) return eligibleIndices[i].idx;
+        }
+        return eligibleIndices[0].idx;
+      }
+
+      window.spinDiscountWheel = function () {
+        if (isWheelSpinning || wheelState.spinsLeft <= 0) return;
+
+        isWheelSpinning = true;
+        wheelState.spinsLeft = Math.max(0, wheelState.spinsLeft - 1);
+        updateDiscountGameUI();
+
+        const count = ROULETTE_PRIZES.length;
+        const sliceDeg = 360 / count;
+        const winningIndex = pickWeightedPrizeIndex();
+        const prize = ROULETTE_PRIZES[winningIndex];
+
+        // Segment center sits at (-90 + winningIndex * sliceDeg + sliceDeg / 2).
+        // To align it with the top pointer (-90 deg), we rotate clockwise by (360 - (winningIndex + 0.5) * sliceDeg).
+        const targetMod = (360 - (winningIndex + 0.5) * sliceDeg + 360) % 360;
+        const currentMod = ((wheelState.currentRotation % 360) + 360) % 360;
+        const deltaToTarget = (targetMod - currentMod + 360) % 360;
+        const extraSpins = 5 * 360;
+        const nextRotation = wheelState.currentRotation + extraSpins + deltaToTarget;
+
+        const svgEl = document.getElementById('roulette-wheel-svg');
+        if (svgEl) {
+          svgEl.style.transform = `rotate(${nextRotation}deg)`;
+        }
+
+        // Schedule decelerating click ticks synced with the 4.6s spin curve
+        const totalTicks = 28;
+        for (let i = 0; i < totalTicks; i++) {
+          const progress = i / totalTicks;
+          const delayMs = Math.pow(progress, 1.75) * 4350;
+          window.setTimeout(() => {
+            if (isWheelSpinning) {
+              try { playWheelTickSound(1.15 - progress * 0.35); } catch (e) {}
+            }
+          }, delayMs);
+        }
+
+        window.setTimeout(() => {
+          isWheelSpinning = false;
+          wheelState.currentRotation = nextRotation;
+          wheelState.wonPrizeId = prize.id;
+          wheelState.promoApplied = true;
+          saveWheelState();
+
+          try { playWinFanfareSound(); } catch (e) {}
+          try { launchWinSparks(); } catch (e) {}
+          updateDiscountGameUI();
+          refreshSummary();
+        }, 4650);
+      };
+
+      window.shareForExtraSpin = function () {
+        if (wheelState.sharedBonusClaimed || isWheelSpinning) return;
+
+        const shareText = activeLang === 'ru'
+          ? 'Крути рулетку скидок PS5 Аренда в Stud-Home (@playstasion17) и забирай промокод!'
+          : 'Stud-Home PS5 Аренда (@playstasion17) сәттілік рулеткасын айналдырып, скидка ұтып ал!';
+        const shareUrl = window.location.href;
+
+        const grantBonusSpin = () => {
+          if (wheelState.sharedBonusClaimed) return;
+          wheelState.sharedBonusClaimed = true;
+          wheelState.spinsLeft += 1;
+          saveWheelState();
+          updateDiscountGameUI();
+        };
+
+        if (navigator.share) {
+          navigator.share({
+            title: 'PS5 АРЕНДА • @playstasion17',
+            text: shareText,
+            url: shareUrl
+          }).then(grantBonusSpin).catch(grantBonusSpin);
+        } else {
+          const fullShare = shareText + ' ' + shareUrl;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(fullShare).catch(() => {});
+          }
+          grantBonusSpin();
+        }
+      };
+
+      window.togglePromoApplication = function () {
+        if (!getActivePrize()) return;
+        wheelState.promoApplied = !wheelState.promoApplied;
+        saveWheelState();
+        updateDiscountGameUI();
+        refreshSummary();
+      };
+
+      function updateDiscountGameUI() {
+        const t = I18N[activeLang];
+        const spinBtn = document.getElementById('spin-wheel-btn');
+        const spinBtnText = document.getElementById('spin-btn-text');
+        const shareBtn = document.getElementById('share-extra-spin-btn');
+        const shareBtnText = document.getElementById('share-btn-text');
+        const statusEl = document.getElementById('game-spins-status');
+        const wonBox = document.getElementById('won-prize-box');
+
+        if (shareBtnText) shareBtnText.textContent = t.shareBtnText;
+
+        if (isWheelSpinning) {
+          spinBtn.disabled = true;
+          spinBtnText.textContent = t.spinBtnSpinning;
+        } else if (wheelState.spinsLeft > 0) {
+          spinBtn.disabled = false;
+          spinBtnText.textContent = `${t.spinBtnReady} (${wheelState.spinsLeft})`;
+        } else {
+          spinBtn.disabled = true;
+          spinBtnText.textContent = t.spinBtnUsed;
+        }
+
+        if (wheelState.spinsLeft === 0 && !wheelState.sharedBonusClaimed && !isWheelSpinning) {
+          shareBtn.classList.remove('hidden');
+        } else {
+          shareBtn.classList.add('hidden');
+        }
+
+        let statusText = `${t.spinsRemainingPrefix} ${wheelState.spinsLeft} ${t.spinsSuffix}`;
+        if (wheelState.sharedBonusClaimed && wheelState.spinsLeft > 0) {
+          statusText = t.shareCopiedMsg;
+        }
+        statusEl.textContent = statusText;
+
+        const prize = getActivePrize();
+        if (prize) {
+          wonBox.classList.remove('hidden');
+          document.getElementById('won-badge-label').textContent = t.wonBadgeLabel;
+          document.getElementById('won-promo-code').textContent = prize.code;
+          document.getElementById('won-prize-headline').textContent = activeLang === 'kk' ? prize.kkFull : prize.ruFull;
+          document.getElementById('won-prize-note').textContent = t.wonPrizeNote;
+          document.getElementById('won-use-btn').textContent = t.wonUseBtn;
+        } else {
+          wonBox.classList.add('hidden');
+        }
+      }
+
+      // Web Audio API GTA VI Trailer ("Love Is A Long Road" / Vice City Synth-Rock) Engine + Custom MP3 <audio> Support
+      const customMp3El = document.getElementById('custom-mp3-audio');
+      let useCustomMp3 = false;
+      let mp3Failed = false;
+
+      if (customMp3El) {
+        customMp3El.addEventListener('canplaythrough', function () {
+          mp3Failed = false;
+          useCustomMp3 = true;
+          updateMusicPlayerUI();
+        });
+        customMp3El.addEventListener('loadedmetadata', function () {
+          if (customMp3El.duration > 0) {
+            mp3Failed = false;
+            useCustomMp3 = true;
+            updateMusicPlayerUI();
+          }
+        });
+        customMp3El.addEventListener('error', function () {
+          mp3Failed = true;
+          useCustomMp3 = false;
+          updateMusicPlayerUI();
+        });
+      }
+
+      let audioCtx = null;
+      let masterGain = null;
+      let synthTimer = null;
+      let isMusicPlaying = false;
+      let currentVolume = 0.55;
+      let stepIndex = 0;
+      let userExplicitlyPaused = false;
+
+      if (customMp3El) {
+        customMp3El.volume = currentVolume;
+      }
+
+      // Driving A-major / F#m / D / E trailer rock-synth progression inspired by GTA VI trailer
+      const CHORD_PROGRESSION = [
+        {
+          bass: 110.00, // A2
+          pad: [220.00, 277.18, 329.63, 440.00],
+          lead: [440.00, 0, 554.37, 659.25, 554.37, 440.00, 329.63, 440.00]
+        },
+        {
+          bass: 92.50, // F#2
+          pad: [185.00, 220.00, 277.18, 369.99],
+          lead: [369.99, 440.00, 554.37, 0, 554.37, 493.88, 440.00, 369.99]
+        },
+        {
+          bass: 73.42, // D2
+          pad: [146.83, 220.00, 293.66, 369.99],
+          lead: [587.33, 0, 554.37, 493.88, 440.00, 369.99, 440.00, 493.88]
+        },
+        {
+          bass: 82.41, // E2
+          pad: [164.81, 207.65, 246.94, 329.63],
+          lead: [659.25, 587.33, 554.37, 493.88, 440.00, 493.88, 554.37, 659.25]
+        }
+      ];
+
+      function ensureAudioGraph() {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return false;
+          audioCtx = new AudioContextClass();
+          masterGain = audioCtx.createGain();
+          masterGain.gain.setValueAtTime(currentVolume * 0.45, audioCtx.currentTime);
+          masterGain.connect(audioCtx.destination);
+        }
+        return true;
+      }
+
+      function triggerPadChord(freqs, durationSec) {
+        if (!audioCtx || !masterGain) return;
+        const now = audioCtx.currentTime;
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(780, now);
+        filter.frequency.exponentialRampToValueAtTime(1650, now + durationSec * 0.5);
+        filter.frequency.exponentialRampToValueAtTime(680, now + durationSec);
+
+        const chordGain = audioCtx.createGain();
+        chordGain.gain.setValueAtTime(0.0001, now);
+        chordGain.gain.linearRampToValueAtTime(0.14, now + 0.25);
+        chordGain.gain.setValueAtTime(0.12, now + durationSec - 0.35);
+        chordGain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
+
+        filter.connect(chordGain);
+        chordGain.connect(masterGain);
+
+        freqs.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          osc.type = idx % 2 === 0 ? 'sawtooth' : 'triangle';
+          osc.frequency.setValueAtTime(freq, now);
+          osc.detune.setValueAtTime((idx - 1.5) * 6, now);
+          osc.connect(filter);
+          osc.start(now);
+          osc.stop(now + durationSec + 0.04);
+        });
+      }
+
+      function triggerDrivingBass(freq, durationSec) {
+        if (!audioCtx || !masterGain) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const sub = audioCtx.createOscillator();
+        const filter = audioCtx.createBiquadFilter();
+        const gain = audioCtx.createGain();
+
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(freq, now);
+
+        sub.type = 'triangle';
+        sub.frequency.setValueAtTime(freq * 0.5, now);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(480, now);
+        filter.frequency.exponentialRampToValueAtTime(140, now + durationSec);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.28, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
+
+        osc.connect(filter);
+        sub.connect(filter);
+        filter.connect(gain);
+        gain.connect(masterGain);
+
+        osc.start(now);
+        sub.start(now);
+        osc.stop(now + durationSec + 0.02);
+        sub.stop(now + durationSec + 0.02);
+      }
+
+      function triggerRockSynthLead(freq, durationSec) {
+        if (!freq || !audioCtx || !masterGain) return;
+        const now = audioCtx.currentTime;
+        const osc1 = audioCtx.createOscillator();
+        const osc2 = audioCtx.createOscillator();
+        const filter = audioCtx.createBiquadFilter();
+        const gain = audioCtx.createGain();
+
+        osc1.type = 'sawtooth';
+        osc1.frequency.setValueAtTime(freq, now);
+
+        osc2.type = 'square';
+        osc2.frequency.setValueAtTime(freq, now);
+        osc2.detune.setValueAtTime(7, now);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(2400, now);
+        filter.frequency.exponentialRampToValueAtTime(920, now + durationSec);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.11, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
+
+        osc1.connect(filter);
+        osc2.connect(filter);
+        filter.connect(gain);
+        gain.connect(masterGain);
+
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + durationSec + 0.03);
+        osc2.stop(now + durationSec + 0.03);
+      }
+
+      function triggerKickAndSnare(barStep) {
+        if (!audioCtx || !masterGain) return;
+        const now = audioCtx.currentTime;
+
+        // Punchy rock-synth kick on beats 1 and 3 (steps 0, 4)
+        if (barStep === 0 || barStep === 4) {
+          const kickOsc = audioCtx.createOscillator();
+          const kickGain = audioCtx.createGain();
+          kickOsc.type = 'sine';
+          kickOsc.frequency.setValueAtTime(135, now);
+          kickOsc.frequency.exponentialRampToValueAtTime(42, now + 0.14);
+
+          kickGain.gain.setValueAtTime(0.35, now);
+          kickGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
+
+          kickOsc.connect(kickGain);
+          kickGain.connect(masterGain);
+          kickOsc.start(now);
+          kickOsc.stop(now + 0.2);
+        }
+
+        // Crisp gated snare on beats 2 and 4 (steps 2, 6)
+        if (barStep === 2 || barStep === 6) {
+          const bufferSize = Math.floor(audioCtx.sampleRate * 0.14);
+          const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+          const data = noiseBuffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            data[i] = Math.random() * 2 - 1;
+          }
+          const noise = audioCtx.createBufferSource();
+          noise.buffer = noiseBuffer;
+
+          const snareFilter = audioCtx.createBiquadFilter();
+          snareFilter.type = 'bandpass';
+          snareFilter.frequency.setValueAtTime(1400, now);
+
+          const snareGain = audioCtx.createGain();
+          snareGain.gain.setValueAtTime(0.18, now);
+          snareGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+
+          noise.connect(snareFilter);
+          snareFilter.connect(snareGain);
+          snareGain.connect(masterGain);
+          noise.start(now);
+        }
+      }
+
+      function scheduleSynthStep() {
+        if (!isMusicPlaying || !audioCtx) return;
+        const barStep = stepIndex % 8;
+        const chordIndex = Math.floor(stepIndex / 8) % CHORD_PROGRESSION.length;
+        const currentChord = CHORD_PROGRESSION[chordIndex];
+        const stepDur = 0.235; // ~127 BPM energetic GTA VI trailer highway tempo
+
+        if (barStep === 0) {
+          triggerPadChord(currentChord.pad, stepDur * 8);
+        }
+
+        // Eighth-note driving bassline ("Love Is A Long Road" pulse)
+        triggerDrivingBass(currentChord.bass, stepDur * 0.88);
+
+        // Classic rock-synth lead hook
+        triggerRockSynthLead(currentChord.lead[barStep], stepDur * 1.15);
+
+        // Kick & gated snare groove
+        triggerKickAndSnare(barStep);
+
+        stepIndex += 1;
+      }
+
+      function updateMusicPlayerUI() {
+        const t = I18N[activeLang];
+        const titleEl = document.getElementById('music-track-title');
+        const statusEl = document.getElementById('music-status-label');
+        const eqEl = document.getElementById('music-eq');
+        const playIcon = document.getElementById('icon-play');
+        const pauseIcon = document.getElementById('icon-pause');
+
+        if (titleEl) {
+          titleEl.textContent = useCustomMp3 ? (customMp3El.dataset.trackName || 'gta6.m4a') : t.musicTitle;
+        }
+
+        if (isMusicPlaying) {
+          playIcon.classList.add('hidden');
+          pauseIcon.classList.remove('hidden');
+          eqEl.classList.add('is-playing');
+          const modeTag = useCustomMp3 ? 'MP3' : 'Synth';
+          statusEl.textContent = currentVolume === 0 ? t.musicMuted : `${t.musicPlaying} (${modeTag})`;
+        } else {
+          playIcon.classList.remove('hidden');
+          pauseIcon.classList.add('hidden');
+          eqEl.classList.remove('is-playing');
+          statusEl.textContent = mp3Failed ? `${t.musicPlayHint} • Synth` : t.musicPlayHint;
+        }
+      }
+
+      function startSynthMusic() {
+        if (customMp3El && !mp3Failed && (customMp3El.readyState >= 2 || useCustomMp3)) {
+          useCustomMp3 = true;
+          customMp3El.volume = currentVolume;
+          customMp3El.play().then(function () {
+            isMusicPlaying = true;
+            updateMusicPlayerUI();
+          }).catch(function () {
+            startWebAudioSynthFallback();
+          });
+          return;
+        }
+        startWebAudioSynthFallback();
+      }
+
+      function startWebAudioSynthFallback() {
+        useCustomMp3 = false;
+        if (!ensureAudioGraph()) return;
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        if (isMusicPlaying && synthTimer) {
+          updateMusicPlayerUI();
+          return;
+        }
+        isMusicPlaying = true;
+        scheduleSynthStep();
+        synthTimer = window.setInterval(scheduleSynthStep, 235);
+        updateMusicPlayerUI();
+      }
+
+      function stopSynthMusic() {
+        isMusicPlaying = false;
+        if (customMp3El && !customMp3El.paused) {
+          customMp3El.pause();
+        }
+        if (synthTimer) {
+          clearInterval(synthTimer);
+          synthTimer = null;
+        }
+        updateMusicPlayerUI();
+      }
+
+      window.toggleSynthMusic = function () {
+        if (isMusicPlaying) {
+          userExplicitlyPaused = true;
+          stopSynthMusic();
+        } else {
+          userExplicitlyPaused = false;
+          startSynthMusic();
+        }
+      };
+
+      window.updateSynthVolume = function (val) {
+        const numeric = Math.max(0, Math.min(100, Number(val) || 0));
+        currentVolume = numeric / 100;
+        if (customMp3El) {
+          customMp3El.volume = currentVolume;
+        }
+        if (masterGain && audioCtx) {
+          masterGain.gain.setTargetAtTime(currentVolume * 0.45, audioCtx.currentTime, 0.04);
+        }
+        updateMusicPlayerUI();
+      };
+
+      // Gentle auto-start attempt on first user interaction (unless explicitly paused)
+      function handleFirstUserInteraction() {
+        if (!userExplicitlyPaused && !isMusicPlaying) {
+          startSynthMusic();
+        }
+        window.removeEventListener('pointerdown', handleFirstUserInteraction);
+        window.removeEventListener('keydown', handleFirstUserInteraction);
+      }
+
+      window.addEventListener('pointerdown', handleFirstUserInteraction, { passive: true });
+      window.addEventListener('keydown', handleFirstUserInteraction, { passive: true });
+
+      function refreshSummary() {
+        const t = I18N[activeLang];
+        const pkg = PACKAGES[activePackageKey] || PACKAGES['24h'];
+        const pkgTitle = activeLang === 'kk' ? pkg.kkName : pkg.ruName;
+        const prize = getActivePrize();
+        const calc = calculateDiscountedResult(pkg.price);
+
+        document.getElementById('sum-pkg-name').textContent = pkgTitle;
+
+        const promoRow = document.getElementById('calc-promo-row');
+        const originalPriceEl = document.getElementById('sum-original-price');
+        const totalPriceEl = document.getElementById('sum-total-price');
+
+        if (prize) {
+          promoRow.classList.remove('hidden');
+          document.getElementById('calc-promo-tag').textContent = t.calcPromoTag;
+          document.getElementById('calc-promo-code').textContent = prize.code;
+
+          const prizeLabel = activeLang === 'kk' ? prize.kkFull : prize.ruFull;
+          document.getElementById('calc-promo-desc').textContent = wheelState.promoApplied
+            ? prizeLabel
+            : t.calcPromoPaused;
+          document.getElementById('calc-promo-toggle-btn').textContent = wheelState.promoApplied
+            ? t.calcPromoRemove
+            : t.calcPromoReapply;
+
+          if (wheelState.promoApplied && !calc.isExtraHours && calc.savedAmount > 0) {
+            originalPriceEl.classList.remove('hidden');
+            originalPriceEl.textContent = pkg.priceFormatted;
+            totalPriceEl.textContent = formatTenge(calc.finalPrice);
+          } else if (wheelState.promoApplied && calc.isExtraHours) {
+            originalPriceEl.classList.add('hidden');
+            totalPriceEl.textContent = `${pkg.priceFormatted} (+2 ч)`;
+          } else {
+            originalPriceEl.classList.add('hidden');
+            totalPriceEl.textContent = pkg.priceFormatted;
+          }
+        } else {
+          promoRow.classList.add('hidden');
+          originalPriceEl.classList.add('hidden');
+          totalPriceEl.textContent = pkg.priceFormatted;
+        }
+      }
+
+      window.setLanguage = function (lang) {
+        if (!I18N[lang]) return;
+        activeLang = lang;
+        document.documentElement.lang = lang;
+
+        const kkBtn = document.getElementById('lang-kk');
+        const ruBtn = document.getElementById('lang-ru');
+        if (lang === 'kk') {
+          kkBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold tracking-wide bg-amber-400 text-slate-950 transition';
+          ruBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold tracking-wide text-slate-300 hover:text-white transition';
+        } else {
+          ruBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold tracking-wide bg-amber-400 text-slate-950 transition';
+          kkBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold tracking-wide text-slate-300 hover:text-white transition';
+        }
+
+        const t = I18N[lang];
+        document.getElementById('hdr-city').textContent = t.hdrCity;
+        document.getElementById('hero-eyebrow').textContent = t.heroEyebrow;
+        document.getElementById('hero-title').textContent = t.heroTitle;
+        document.getElementById('hero-subtitle').textContent = t.heroSubtitle;
+        document.getElementById('perk-1-title').textContent = t.perk1Title;
+        document.getElementById('perk-1-sub').textContent = t.perk1Sub;
+        document.getElementById('perk-2-title').textContent = t.perk2Title;
+        document.getElementById('perk-2-sub').textContent = t.perk2Sub;
+        document.getElementById('perk-3-title').textContent = t.perk3Title;
+        document.getElementById('perk-3-sub').textContent = t.perk3Sub;
+        document.getElementById('news-badge').textContent = t.newsBadge;
+        document.getElementById('studhome-badge').textContent = t.studhomeBadge;
+        document.getElementById('studhome-desc').textContent = t.studhomeDesc;
+        document.getElementById('contact-wa-label').textContent = t.contactWaLabel;
+        document.getElementById('hero-discount-link').textContent = t.heroDiscountLink;
+        document.getElementById('game-kicker').textContent = t.gameKicker;
+        document.getElementById('game-title').textContent = t.gameTitle;
+        document.getElementById('game-subtitle').textContent = t.gameSubtitle;
+        document.getElementById('hub-spin-label').textContent = t.hubSpinLabel;
+        document.getElementById('calc-kicker').textContent = t.calcKicker;
+        document.getElementById('calc-title').textContent = t.calcTitle;
+        document.getElementById('calc-note').textContent = t.calcNote;
+
+        document.getElementById('pkg-24h-label').textContent = t.pkg24hLabel;
+        document.getElementById('pkg-24h-tag').textContent = t.pkg24hTag;
+        document.getElementById('pkg-24h-desc').textContent = t.pkg24hDesc;
+
+        document.getElementById('pkg-night-label').textContent = t.pkgNightLabel;
+        document.getElementById('pkg-night-tag').textContent = t.pkgNightTag;
+        document.getElementById('pkg-night-desc').textContent = t.pkgNightDesc;
+
+        document.getElementById('pkg-2plus1-label').textContent = t.pkg2plus1Label;
+        document.getElementById('pkg-2plus1-tag').textContent = t.pkg2plus1Tag;
+        document.getElementById('pkg-2plus1-desc').textContent = t.pkg2plus1Desc;
+
+        document.getElementById('lbl-room-address').textContent = t.lblRoomAddress;
+        document.getElementById('input-address').placeholder = t.phRoomAddress;
+        document.getElementById('lbl-only-studhome').textContent = t.lblOnlyStudhome;
+        document.getElementById('lbl-name-note').textContent = t.lblNameNote;
+        document.getElementById('input-note').placeholder = t.phNameNote;
+
+        document.getElementById('sum-pkg-caption').textContent = t.sumPkgCaption;
+        document.getElementById('sum-delivery-caption').textContent = t.sumDeliveryCaption;
+        document.getElementById('sum-delivery-val').textContent = t.sumDeliveryVal;
+        document.getElementById('sum-total-label').textContent = t.sumTotalLabel;
+        document.getElementById('btn-wa-text').textContent = t.btnWaText;
+        document.getElementById('btn-copy-text').textContent = t.btnCopyText;
+
+        renderRouletteWheel();
+        updateDiscountGameUI();
+        updateMusicPlayerUI();
+        refreshSummary();
+      };
+
+      window.selectPackage = function (key) {
+        if (!PACKAGES[key]) return;
+        activePackageKey = key;
+
+        ['24h', 'night', '2plus1'].forEach((k) => {
+          const el = document.getElementById('tariff-' + k);
+          if (el) {
+            el.classList.toggle('is-selected', k === key);
+          }
+        });
+
+        refreshSummary();
+      };
+
+      function normalizeStudHomeRoom(rawValue) {
+        const cleaned = (rawValue || '').trim();
+        if (!cleaned) return 'Stud-Home';
+        if (/stud-?home/i.test(cleaned)) {
+          return cleaned;
+        }
+        return 'Stud-Home, ' + cleaned;
+      }
+
+      function buildBookingMessage() {
+        const pkg = PACKAGES[activePackageKey] || PACKAGES['24h'];
+        const room = normalizeStudHomeRoom(document.getElementById('input-address').value);
+        const noteInput = document.getElementById('input-note').value.trim();
+        const prize = getActivePrize();
+        const calc = calculateDiscountedResult(pkg.price);
+
+        if (activeLang === 'ru') {
+          let message =
+            'Здравствуйте! Заявка на аренду PS5 (@playstasion17, Шымкент)\n' +
+            'Пакет: ' + pkg.ruName + ' (' + pkg.priceFormatted + ')\n' +
+            'Локация: только Stud-Home (' + room + ')\n' +
+            'Доставка: бесплатно';
+          if (prize && wheelState.promoApplied) {
+            message += '\nПромокод: ' + prize.code + ' (' + prize.ruFull + ')';
+            if (calc.isExtraHours) {
+              message += '\nИтого со скидкой: ' + pkg.priceFormatted + ' + 2 бесплатных часа';
+            } else {
+              message += '\nИтого со скидкой: ' + formatTenge(calc.finalPrice);
+            }
+          }
+          if (noteInput) {
+            message += '\nКомментарий: ' + noteInput;
+          }
+          return message;
+        }
+
+        let message =
+          'Сәлеметсіз бе! PS5 арендаға тапсырыс (@playstasion17, Шымкент)\n' +
+          'Пакет: ' + pkg.kkName + ' (' + pkg.priceFormatted + ')\n' +
+          'Локация: тек Stud-Home-да (' + room + ')\n' +
+          'Жеткізу: тегін';
+        if (prize && wheelState.promoApplied) {
+          message += '\nПромокод: ' + prize.code + ' (' + prize.kkFull + ')';
+          if (calc.isExtraHours) {
+            message += '\nЖеңілдікпен сомасы: ' + pkg.priceFormatted + ' + 2 тегін сағат';
+          } else {
+            message += '\nЖеңілдікпен сомасы: ' + formatTenge(calc.finalPrice);
+          }
+        }
+        if (noteInput) {
+          message += '\nЕскертпе: ' + noteInput;
+        }
+        return message;
+      }
+
+      window.submitWhatsAppBooking = function (event) {
+        event.preventDefault();
+        const text = buildBookingMessage();
+        const waUrl = 'https://wa.me/77066200772?text=' + encodeURIComponent(text);
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      };
+
+      window.copyBookingSummary = function () {
+        const text = buildBookingMessage();
+        const feedbackEl = document.getElementById('copy-feedback');
+        const msg = I18N[activeLang].copiedText;
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            feedbackEl.textContent = msg;
+          }).catch(function () {
+            fallbackCopyText(text, feedbackEl, msg);
+          });
+        } else {
+          fallbackCopyText(text, feedbackEl, msg);
+        }
+      };
+
+      function fallbackCopyText(text, feedbackEl, msg) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.left = '-9999px';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          feedbackEl.textContent = msg;
+        } catch (err) {
+          feedbackEl.textContent = text;
+        }
+        document.body.removeChild(textarea);
+      }
+
+      loadWheelState();
+      renderRouletteWheel();
+      updateDiscountGameUI();
+      updateMusicPlayerUI();
+      refreshSummary();
+    })();
+  </script>
+</body>
+</html>
